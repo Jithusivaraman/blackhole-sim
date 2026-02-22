@@ -4,11 +4,64 @@
     <meta charset="UTF-8">
     <title>Relativistic Black Hole</title>
     <style>
-        body { margin: 0; overflow: hidden; background: #000; }
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Courier New', Courier, monospace; }
         canvas { display: block; }
+        
+        /* --- HUD (Top Left Telemetry) --- */
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00e5ff;
+            background: rgba(0, 10, 20, 0.7);
+            border: 1px solid #005577;
+            padding: 15px;
+            border-radius: 5px;
+            pointer-events: none; /* Lets you click through to drag the camera */
+            text-shadow: 0 0 5px #00e5ff;
+        }
+        #hud h3 { margin: 0 0 10px 0; font-size: 16px; letter-spacing: 2px; border-bottom: 1px solid #005577; padding-bottom: 5px;}
+        #hud p { margin: 5px 0; font-size: 12px; }
+        .highlight { color: #ff8800; text-shadow: 0 0 5px #ff8800; font-weight: bold; }
+
+        /* --- DYNAMIC LABELS --- */
+        .label {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 11px;
+            letter-spacing: 1px;
+            pointer-events: none;
+            transform: translate(-50%, -50%); /* Centers the text on the exact coordinate */
+            transition: opacity 0.1s;
+        }
+        .label::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: -15px;
+            width: 10px; height: 1px;
+            background: #ff8800;
+        }
     </style>
 </head>
 <body>
+    <div id="hud">
+        <h3>SYS.TELEMETRY</h3>
+        <p>Observer Dist: <span class="highlight" id="val-dist">0.00</span> Rs</p>
+        <p>Inclination:   <span class="highlight" id="val-inc">0.00</span>&deg;</p>
+        <p>BH Mass (M):   1.0 M&odot;</p>
+        <p>Event Horizon: 1.0 Rs</p>
+        <p>Photon Sphere: 1.5 Rs</p>
+        <p>Metric: Schwarzschild Approx</p>
+        <p>Integrator: Raymarching (800 steps)</p>
+    </div>
+
+    <div id="labels">
+        <div class="label" id="lbl-eh">Event Horizon (Singularity)</div>
+        <div class="label" id="lbl-ad">Accretion Disk</div>
+        <div class="label" id="lbl-gw">Spacetime Gravity Well</div>
+        <div class="label" id="lbl-db">Doppler Beaming (Blue Shift)</div>
+    </div>
+
     <script type="importmap">
         { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
